@@ -24,39 +24,63 @@ export const TelegramProvider = ({ children }: { children: ReactNode }) => {
   });
 
   useEffect(() => {
-    const tg: any = window?.Telegram?.WebApp;
+    const tg = window?.Telegram?.WebApp;
     if (!tg) return;
 
-    tg.ready();
-    tg.expand();
+    const isTelegram =
+      Boolean(tg.initData) ||
+      (Boolean(tg.platform) && tg.platform !== 'unknown');
+
+    if (isTelegram) {
+      tg.ready();
+      tg.expand();
+
+      if (
+        !tg.isFullscreen &&
+        typeof tg.requestFullscreen === 'function' &&
+        (!tg.isVersionAtLeast || tg.isVersionAtLeast('8.0'))
+      ) {
+        try {
+          tg.requestFullscreen();
+        } catch (error) {
+          console.warn('Telegram requestFullscreen failed:', error);
+        }
+      }
+    }
 
     const updateLayout = () => {
-      const topInset =
-        tg.contentSafeAreaInset?.top ??
-        tg.safeAreaInset?.top ??
-        0;
+      const isFullscreen = isTelegram && Boolean(tg.isFullscreen);
+      const topInset = isFullscreen
+        ? (tg.contentSafeAreaInset?.top ?? tg.safeAreaInset?.top ?? 0)
+        : 0;
 
       setData({
         webApp: tg,
         user: tg.initDataUnsafe?.user,
         initData: tg.initData,
-        isFullscreen: tg.isFullscreen,
+        isFullscreen,
         topInset,
       });
 
-      // CSS variable — лучший способ
-      document.documentElement.style.setProperty(
-        '--tg-safe-top',
-        `${topInset}px`
-      );
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--tg-safe-top', `${topInset}px`);
+      rootStyle.setProperty('--tg-extra-top', isFullscreen ? '25px' : '0px');
+      rootStyle.setProperty('--tg-sidebar-extra-top', isFullscreen ? '35px' : '0px');
+      rootStyle.setProperty('--tg-navbar-top', isFullscreen ? '50px' : '8px');
     };
 
     updateLayout();
 
-    tg.onEvent('viewportChanged', updateLayout);
+    const events = [
+      'viewportChanged',
+      'fullscreenChanged',
+      'safeAreaChanged',
+      'contentSafeAreaChanged',
+    ];
+    events.forEach((event) => tg.onEvent?.(event, updateLayout));
 
     return () => {
-      tg.offEvent('viewportChanged', updateLayout);
+      events.forEach((event) => tg.offEvent?.(event, updateLayout));
     };
   }, []);
 

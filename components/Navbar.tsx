@@ -99,7 +99,7 @@ const Navbar = () => {
       <header
         className={`
           fixed left-0 right-0 z-50 px-4 pointer-events-none 
-          sm:top-2 top-[calc(var(--tg-safe-top)+50px)]
+          sm:top-2 top-[calc(var(--tg-safe-top)+var(--tg-navbar-top))]
           transition-all duration-300 ease-in-out
           ${isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'}
         `}
