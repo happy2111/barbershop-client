@@ -53,6 +53,14 @@ api.interceptors.response.use(
       }
     }
 
+    if (
+      error.response?.status === 401 ||
+      originalRequest?.url?.includes("/auth/refresh") ||
+      originalRequest?.url?.includes("/auth/me")
+    ) {
+      return Promise.reject(error);
+    }
+
     toast.error(msg);
     return Promise.reject(error);
   }
