@@ -315,64 +315,6 @@ export default function BookingCheckClient({ id }: { id: number }) {
         {t("buttons.cancel_booking")}
       </Button>
 
-      {/* Карта */}
-      <Card className="max-w-lg w-full shadow-xl rounded-2xl">
-        <CardHeader className="!border-none">
-          <CardTitle className="text-center text-2xl">
-            {t("map.title")}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="relative overflow-hidden rounded-xl">
-            <iframe
-              src="https://yandex.uz/map-widget/v1/?ll=69.213544%2C41.231232&mode=search&oid=197913283981&ol=biz&z=16"
-              width="100%"
-              height="400"
-              frameBorder={0}
-              allowFullScreen
-              className="rounded-xl"
-            />
-            <a
-              href="https://yandex.uz/maps/org/197913283981/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="absolute bottom-2 left-0 right-0 text-center text-xs text-gray-500 hover:text-gray-700"
-            >
-              {t("map.link_text")}
-            </a>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Отзывы */}
-      <Card className="max-w-lg w-full shadow-xl rounded-2xl">
-        <CardHeader className="!border-none">
-          <CardTitle className="text-center text-2xl">
-            {t("reviews.title")}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="relative overflow-hidden rounded-xl">
-            <iframe
-              src="https://yandex.ru/maps-reviews-widget/197913283981?comments"
-              width="100%"
-              height="500"
-              frameBorder={0}
-              title={t("reviews.iframe_title")}
-              className="rounded-xl"
-            />
-            <a
-              href="https://yandex.uz/maps/org/197913283981/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="absolute bottom-2 left-0 right-0 text-center text-xs text-gray-500 hover:text-gray-700"
-            >
-              {t("reviews.link_text")}
-            </a>
-          </div>
-        </CardContent>
-      </Card>
-
       {/* Диалог подтверждения отмены */}
       <Dialog open={showDialog} onOpenChange={setShowDialog}>
         <DialogContent className="sm:max-w-[425px]">

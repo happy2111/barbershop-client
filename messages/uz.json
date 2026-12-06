@@ -409,7 +409,7 @@
           "title": "Telegram-botni ulash",
           "subtitle": "Bildirishnomalarni olishni boshlash uchun 3 ta oddiy qadamni bajaring",
           "instructions": [
-            "@RamitanBarbershopBot botini guruhingizga qo'shing va uni administrator qiling",
+            "Botni guruhingizga qo'shing va uni administrator qiling",
             "Guruhda istalgan xabarni yozing (masalan: /start)",
             "Olingan Chat ID-ni nusxalab oling va keyingi bosqichda kiriting"
           ],
@@ -827,15 +827,6 @@
       "screenshot_saved": "Skrinshot saqlandi",
       "link_copied": "Havola nusxalandi",
       "booking_cancelled": "Bron muvaffaqiyatli bekor qilindi"
-    },
-    "map": {
-      "title": "Bizning manzil",
-      "link_text": "Gentel Barbershop xaritada — Yandex Xaritalar"
-    },
-    "reviews": {
-      "title": "Sharhlarimiz",
-      "iframe_title": "Gentel Barbershop sharhlari",
-      "link_text": "Gentel Barbershop Yandex Xaritalarda"
     },
     "share": {
       "title": "Mening bronim",
