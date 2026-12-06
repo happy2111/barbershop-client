@@ -830,16 +830,16 @@
     },
     "map": {
       "title": "Bizning manzil",
-      "link_text": "Ramitan Barbershop xaritada — Yandex Xaritalar"
+      "link_text": "Gentel Barbershop xaritada — Yandex Xaritalar"
     },
     "reviews": {
       "title": "Sharhlarimiz",
-      "iframe_title": "Ramitan Barbershop sharhlari",
-      "link_text": "Ramitan Barbershop Yandex Xaritalarda"
+      "iframe_title": "Gentel Barbershop sharhlari",
+      "link_text": "Gentel Barbershop Yandex Xaritalarda"
     },
     "share": {
       "title": "Mening bronim",
-      "text": "Ramitan Barbershop-ga bron"
+      "text": "Gentel Barbershop-ga bron"
     },
     "cancel_dialog": {
       "title": "Bronni bekor qilasizmi?",

@@ -208,7 +208,7 @@ export default function BookingCheckClient({ id }: { id: number }) {
       {/* Шапка */}
       <div className="max-w-lg w-full flex items-center justify-between mb-4">
         <Link href="/" className="text-2xl font-bold">
-          Ramitan Barbershop
+          Gentel Barbershop
         </Link>
         <Button onClick={() => router.push("/")}>
           <House className="mr-2 h-4 w-4" />
